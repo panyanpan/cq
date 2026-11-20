@@ -1,315 +1,385 @@
-// gd.bag.wearEquip(e.config, e.lid);
-// gd.bag.clickHandler(e, i, r)
-// t.prototype.putOnTheEquip = function() {
+// gd.bag.storageIn(t.data.config[0], t.data.lid, -1, t.data.count) : 8 == t.from ? gd.bag.storageOut(t.data.config[0], t.data.lid, -1, t.data.count)
+// gd.bag.storageQkIn     gd.bag.storageQkOut
+// gd.bag.storageList
 
-
-
-// var SystemSetPop = function(e) {   
-// var SystemSet_zd = function(e) {
-// var FightResultPop = function(e) {
-// uim.show(789, c),
-// t.prototype.tabSelectPlayer = function(e) {
-
-
-// for (var i in e.instanceTimeDic)
-//     e.instanceTimeDic[i] < 0 ? (e.toOperateInstanceInfo(Number(i)),
-//         delete e.instanceTimeDic[i]) : t++,
-//         e.instanceTimeDic[i]--;
-// net.BossModel.ins().send1(e);
-// net.PlayModel.ins().send9(e.mapType)
-
-
-//DragonShenXuanBoss    //liuer
-
-// Logic.showSuitEff()
-//gd.bag.wearEquip(i, t.data.lid)
-// var StoreData = function(e) {
-// net.StoreModel.ins().send2(e)
-// var BagItemHandldeDialog = function(e) {
-
-
-//t.prototype.wearEquip = function(e, t) {
-//ArmTipsSimple
-
-
-// ============ 修复：定义 __extends ============
-if (typeof __extends === 'undefined') {
-    var __extends = function (d, b) {
-        for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p];
-        function __() { this.constructor = d; }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
-    };
-}
-
-var AlertReliveDialog = function (e) {
-    function t() {
-        var t = null !== e && e.apply(this, arguments) || this;
-        return t.timeKey = 0,
-            t
+t.prototype.onChangeHandler = function (e) {
+    var t = this
+        , i = e.currentTarget.selectedItem;
+    if (i) {
+        var r = i.config;
+        if (!r)
+            return;
+        if (2 == gd.arpgInst.clickType)
+            return gd.bag.storageOut(r[0], i.lid, -1, i.count),
+                void DragManager.instance.stopEvent();
+        var a = i.lid.toString();
+        if (gd.bag.storageFast)
+            return void gd.bag.storageOut(r[0], i.lid, -1, i.count);
+        if (t.clickId)
+            t.clickId != a ? t.clickId = a : (gd.bag.storageOut(r[0], i.lid, -1, i.count),
+                t.clickId = null);
+        else {
+            if (DragManager.instance._touchStatus)
+                return;
+            t.clickId = a
+        }
     }
-    return __extends(t, e),
-        t.prototype.onAgreeClickHandler = function (e) {
-            console.log('onAgreeClickHandler');
-        },
-        t
-}
 
+    // var PlayerData = function(e) {
+    // t.prototype.putOnTheEquip = function() {
+    // var h = NoticeWearEquipView.showNotice(t, s, l);    //debug
 
-setTimeout(function () {//relive
-    var OriginalAlertReliveDialog = AlertReliveDialog;
-    AlertReliveDialog = function (e) {
-        var instance = new OriginalAlertReliveDialog(e);
-        window.p_AlertReliveDialogInstance = instance;
-        return instance;
-    };
-    AlertReliveDialog.prototype = OriginalAlertReliveDialog.prototype;
-    AlertReliveDialog.prototype.constructor = AlertReliveDialog;
-    console.log1('time-AlertReliveDialog-11111');
-}, 1 * 60 * 1e3);
+    // net.ThreevsthreeModel.ins().send13();    //????
+    // Object.keys(gd.tianf.tianFInfo[1])[0] == "1";  //2  10 21   -----
+    // gd.tianfuData     gd.tianfuData.tfLvArr   gd.tianfuData.tfLvArr[t.group]     // 1   9   21
+    // cm.tianfu[t.cls][t.group]    cm.tianfu[e.cls][e.group][i]      //debug
+    // gd.tvt.matchStatus == 1;
 
-// ============ 劫持构造函数 ============
-
-
-
-// ============ 测试 ============
-var dialog = new AlertReliveDialog({ test: 'test' });
-console.log('全局实例:', window.p_AlertReliveDialogInstance);
-console.log('是否同一个实例:', dialog === window.p_AlertReliveDialogInstance); // true
-//window.p_AlertReliveDialogInstance.prototype.onAgreeClickHandler()
-
-
-(function () {
-    'use strict';
-
-    console.log('🚀 劫持 showReliveDialog');
-
-    function hijack() {
-        if (typeof Logic === 'undefined') {
-            console.log('⏳ Logic 未加载');
-            return false;
+    const p_huashan = [8, 10, 12, 14, 16, 18, 20, 22, 24, 26];   //[8, 10, 12, 14, 16, 18, 20, 22, 24, 26]
+    if (p_huashan.includes(new Date().getDate()) && (nowHourPY >= 2025 && nowHourPY < 2030)) {
+        if (Object.keys(gd.tianf.tianFInfo[1])[1] != "21") { await f_Tianfu(3); }   //2,11,21
+        beginTimer_f_Huashan();
+    }
+    function beginTimer_f_Huashan() {
+        console.log("benginTime-Huashan:" + new Date().toLocaleString());
+        if (p_timerObj.Huashan != null) {
+            console.log("Time:" + new Date().toLocaleString() + "已有运行中的定时器-Huashan");
+            p_alert_success('运行中...');
+            return;
         }
-        if (typeof Logic.showReliveDialog !== 'function') {
-            console.log('⏳ showReliveDialog 未定义');
-            return false;
-        }
-        const original = Logic.showReliveDialog;
-        Logic.showReliveDialog = function (e) {
-            console.log('🔥 showReliveDialog 参数:', e);
-            // 详细输出
-            if (e && typeof e === 'object') {
-                console.table(e);
+        p_timerObj.Huashan = setInterval(async () => {//Huashan 20:30-21:00
+            var nowDate = f_getnowHourPY();
+            if ((nowDate >= 2030 && nowDate < 2100) && p_timerObj.Huashan != null) {
+                if (para_globalBool == true) {
+                    para_globalBool = false;
+                }
+                if (gd.tvt.getTeamPos() == 1 && gd.tvt.matchStatus != 1 && gd.map.curMapId != 5618) {//???? curMapId
+                    // await f_Sleep(200); net.ThreevsthreeModel.ins().send13();
+                }
+                if (gd.map.curMapId == 5618 && gd.arpgInst.autoFightType == 3) {//???? curMapId
+                    await f_Sleep(100); gd.arpgInst.setAutoFight(1);
+                }
             }
-            // 保存到全局
-            window.__lastParams = e;
-            return original.call(this, e);
-        };
-        console.log('✅ showReliveDialog 劫持成功');
-        return true;
-    }
-
-    // 尝试劫持，如果失败则轮询
-    if (!hijack()) {
-        let attempts = 0;
-        const timer = setInterval(() => {
-            attempts++;
-            if (hijack()) {
-                clearInterval(timer);
-            } else if (attempts >= 30) {
-                clearInterval(timer);
-                console.error('❌ 劫持失败');
+            if (nowDate > 2100) {
+                stopTimer_f_Com("Huashan");
             }
         }, 2000);
+        p_alert_success('开始（Huashan）');
     }
 
-})();
 
-// 在 Console 中执行
-(function () {
-    // 检查 Logic 是否存在
-    if (typeof Logic === 'undefined') {
-        console.error('❌ Logic 未定义');
-        return;
+    // gd.bag.wearEquip(e.config, e.lid);
+    // gd.bag.clickHandler(e, i, r)
+    // t.prototype.putOnTheEquip = function() {
+    // t.prototype.wearEquip = function(e, t, i, r) {
+
+
+    // var SystemSetPop = function(e) {   
+    // var SystemSet_zd = function(e) {
+    // var FightResultPop = function(e) {
+    // uim.show(789, c),
+    // t.prototype.tabSelectPlayer = function(e) {
+
+
+    // for (var i in e.instanceTimeDic)
+    //     e.instanceTimeDic[i] < 0 ? (e.toOperateInstanceInfo(Number(i)),
+    //         delete e.instanceTimeDic[i]) : t++,
+    //         e.instanceTimeDic[i]--;
+    // net.BossModel.ins().send1(e);
+    // net.PlayModel.ins().send9(e.mapType)
+
+
+    //DragonShenXuanBoss    //liuer
+
+    // Logic.showSuitEff()
+    //gd.bag.wearEquip(i, t.data.lid)
+    // var StoreData = function(e) {
+    // net.StoreModel.ins().send2(e)
+    // var BagItemHandldeDialog = function(e) {
+
+
+    //t.prototype.wearEquip = function(e, t) {
+    //ArmTipsSimple
+
+
+    // ============ 修复：定义 __extends ============
+    if (typeof __extends === 'undefined') {
+        var __extends = function (d, b) {
+            for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p];
+            function __() { this.constructor = d; }
+            d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        };
     }
 
-    // 检查 showReliveDialog 是否存在
-    if (typeof Logic.showReliveDialog !== 'function') {
-        console.error('❌ Logic.showReliveDialog 不存在');
-        return;
+    var AlertReliveDialog = function (e) {
+        function t() {
+            var t = null !== e && e.apply(this, arguments) || this;
+            return t.timeKey = 0,
+                t
+        }
+        return __extends(t, e),
+            t.prototype.onAgreeClickHandler = function (e) {
+                console.log('onAgreeClickHandler');
+            },
+            t
     }
 
-    console.log('✅ 找到 Logic.showReliveDialog');
 
-    // 保存原始方法
-    const originalShowReliveDialog = Logic.showReliveDialog;
+    setTimeout(function () {//relive
+        var OriginalAlertReliveDialog = AlertReliveDialog;
+        AlertReliveDialog = function (e) {
+            var instance = new OriginalAlertReliveDialog(e);
+            window.p_AlertReliveDialogInstance = instance;
+            return instance;
+        };
+        AlertReliveDialog.prototype = OriginalAlertReliveDialog.prototype;
+        AlertReliveDialog.prototype.constructor = AlertReliveDialog;
+        console.log1('time-AlertReliveDialog-11111');
+    }, 1 * 60 * 1e3);
 
-    // 劫持
-    Logic.showReliveDialog = function (e) {
-        console.log('🔥 [劫持] showReliveDialog 被调用');
-        console.log('📌 参数 e:', e);
-        console.log('📌 参数类型:', typeof e);
-        console.log('📌 参数详情:', JSON.stringify(e, null, 2));
-        console.log('📌 调用栈:', new Error().stack);
+    // ============ 劫持构造函数 ============
 
-        // 如果是对象，显示所有属性
-        if (e && typeof e === 'object') {
-            console.log('📌 参数属性:');
-            Object.keys(e).forEach(key => {
-                console.log(`    ${key}:`, e[key]);
+
+
+    // ============ 测试 ============
+    var dialog = new AlertReliveDialog({ test: 'test' });
+    console.log('全局实例:', window.p_AlertReliveDialogInstance);
+    console.log('是否同一个实例:', dialog === window.p_AlertReliveDialogInstance); // true
+    //window.p_AlertReliveDialogInstance.prototype.onAgreeClickHandler()
+
+
+    (function () {
+        'use strict';
+
+        console.log('🚀 劫持 showReliveDialog');
+
+        function hijack() {
+            if (typeof Logic === 'undefined') {
+                console.log('⏳ Logic 未加载');
+                return false;
+            }
+            if (typeof Logic.showReliveDialog !== 'function') {
+                console.log('⏳ showReliveDialog 未定义');
+                return false;
+            }
+            const original = Logic.showReliveDialog;
+            Logic.showReliveDialog = function (e) {
+                console.log('🔥 showReliveDialog 参数:', e);
+                // 详细输出
+                if (e && typeof e === 'object') {
+                    console.table(e);
+                }
+                // 保存到全局
+                window.__lastParams = e;
+                return original.call(this, e);
+            };
+            console.log('✅ showReliveDialog 劫持成功');
+            return true;
+        }
+
+        // 尝试劫持，如果失败则轮询
+        if (!hijack()) {
+            let attempts = 0;
+            const timer = setInterval(() => {
+                attempts++;
+                if (hijack()) {
+                    clearInterval(timer);
+                } else if (attempts >= 30) {
+                    clearInterval(timer);
+                    console.error('❌ 劫持失败');
+                }
+            }, 2000);
+        }
+
+    })();
+
+    // 在 Console 中执行
+    (function () {
+        // 检查 Logic 是否存在
+        if (typeof Logic === 'undefined') {
+            console.error('❌ Logic 未定义');
+            return;
+        }
+
+        // 检查 showReliveDialog 是否存在
+        if (typeof Logic.showReliveDialog !== 'function') {
+            console.error('❌ Logic.showReliveDialog 不存在');
+            return;
+        }
+
+        console.log('✅ 找到 Logic.showReliveDialog');
+
+        // 保存原始方法
+        const originalShowReliveDialog = Logic.showReliveDialog;
+
+        // 劫持
+        Logic.showReliveDialog = function (e) {
+            console.log('🔥 [劫持] showReliveDialog 被调用');
+            console.log('📌 参数 e:', e);
+            console.log('📌 参数类型:', typeof e);
+            console.log('📌 参数详情:', JSON.stringify(e, null, 2));
+            console.log('📌 调用栈:', new Error().stack);
+
+            // 如果是对象，显示所有属性
+            if (e && typeof e === 'object') {
+                console.log('📌 参数属性:');
+                Object.keys(e).forEach(key => {
+                    console.log(`    ${key}:`, e[key]);
+                });
+            }
+
+            // 保存到全局方便调试
+            window.__lastShowReliveDialogParams = e;
+            window.__lastShowReliveDialogTime = new Date();
+
+            // 调用原始方法
+            return originalShowReliveDialog.call(this, e);
+        };
+
+        console.log('✅ 劫持成功！');
+        console.log('📌 使用 window.__lastShowReliveDialogParams 查看最后参数');
+    })();
+
+    (function () {
+        const OriginalMapPop = window.MapPop;
+        if (!OriginalMapPop) {
+            console.error('❌ 找不到 MapPop 类');
+            return;
+        }
+        window.__mapPopInstances = [];
+        window.__lastMapPop = null;
+        let counter = 0;
+
+        // 1. 劫持构造函数（同上）
+        window.MapPop = function (...args) {
+            const instance = new OriginalMapPop(...args);
+
+            counter++;
+            instance.__mapPopId = counter;
+            window.__mapPopInstances.push(instance);
+            window.__lastMapPop = instance;
+
+            console.log(`🎯 创建 MapPop #${counter}:`, instance);
+
+            // 劫持实例方法
+            hijackInstanceMethods(instance);
+
+            return instance;
+        };
+        MapPop.prototype = OriginalMapPop.prototype;
+        Object.assign(MapPop, OriginalMapPop);
+
+        // 2. 劫持实例方法
+        function hijackInstanceMethods(instance) {
+            // 常见的弹窗方法名
+            const methods = ['show', 'open', 'close', 'hide', 'destroy',
+                'setContent', 'setTitle', 'render'];
+
+            methods.forEach(methodName => {
+                if (typeof instance[methodName] === 'function') {
+                    const original = instance[methodName];
+                    const id = instance.__mapPopId;
+
+                    instance[methodName] = function (...args) {
+                        console.log(`[方法调用] MapPop #${id}.${methodName}()`, args);
+
+                        // 记录调用历史
+                        if (!this.__callHistory) this.__callHistory = [];
+                        this.__callHistory.push({
+                            method: methodName,
+                            args: args,
+                            time: Date.now()
+                        });
+
+                        // 如果是打开方法，记录当前实例
+                        if (['show', 'open'].includes(methodName)) {
+                            window.__lastMapPop = this;
+                        }
+
+                        return original.apply(this, args);
+                    };
+                }
             });
         }
 
-        // 保存到全局方便调试
-        window.__lastShowReliveDialogParams = e;
-        window.__lastShowReliveDialogTime = new Date();
-
-        // 调用原始方法
-        return originalShowReliveDialog.call(this, e);
-    };
-
-    console.log('✅ 劫持成功！');
-    console.log('📌 使用 window.__lastShowReliveDialogParams 查看最后参数');
-})();
-
-(function () {
-    const OriginalMapPop = window.MapPop;
-    if (!OriginalMapPop) {
-        console.error('❌ 找不到 MapPop 类');
-        return;
-    }
-    window.__mapPopInstances = [];
-    window.__lastMapPop = null;
-    let counter = 0;
-
-    // 1. 劫持构造函数（同上）
-    window.MapPop = function (...args) {
-        const instance = new OriginalMapPop(...args);
-
-        counter++;
-        instance.__mapPopId = counter;
-        window.__mapPopInstances.push(instance);
-        window.__lastMapPop = instance;
-
-        console.log(`🎯 创建 MapPop #${counter}:`, instance);
-
-        // 劫持实例方法
-        hijackInstanceMethods(instance);
-
-        return instance;
-    };
-    MapPop.prototype = OriginalMapPop.prototype;
-    Object.assign(MapPop, OriginalMapPop);
-
-    // 2. 劫持实例方法
-    function hijackInstanceMethods(instance) {
-        // 常见的弹窗方法名
-        const methods = ['show', 'open', 'close', 'hide', 'destroy',
-            'setContent', 'setTitle', 'render'];
-
-        methods.forEach(methodName => {
-            if (typeof instance[methodName] === 'function') {
-                const original = instance[methodName];
-                const id = instance.__mapPopId;
-
-                instance[methodName] = function (...args) {
-                    console.log(`[方法调用] MapPop #${id}.${methodName}()`, args);
-
-                    // 记录调用历史
-                    if (!this.__callHistory) this.__callHistory = [];
-                    this.__callHistory.push({
-                        method: methodName,
-                        args: args,
-                        time: Date.now()
-                    });
-
-                    // 如果是打开方法，记录当前实例
-                    if (['show', 'open'].includes(methodName)) {
-                        window.__lastMapPop = this;
-                    }
-
-                    return original.apply(this, args);
-                };
-            }
-        });
-    }
-
-    console.log('✅ MapPop 完整劫持成功！');
-})();
+        console.log('✅ MapPop 完整劫持成功！');
+    })();
 
 
-// t.prototype.useItem = function(e) {
-// e.prototype.initMapData = function() {
-//     var e = cm.mapDatas[this.mapConfig.data];
-//     e.position = 0,
-//     gd.map.readData(e)
-// }
+    // t.prototype.useItem = function(e) {
+    // e.prototype.initMapData = function() {
+    //     var e = cm.mapDatas[this.mapConfig.data];
+    //     e.position = 0,
+    //     gd.map.readData(e)
+    // }
 
 
-var para_boss_hot = [
-    { mid: 9900101, x: 17, y: 87 },
-    { mid: 9900102, x: 17, y: 23 },
-    { mid: 9900103, x: 77, y: 23 },
-    { mid: 9900104, x: 77, y: 86 }
-];
-function beginTimer_f_Hot() {
-    console.log("benginTime-Hot:" + new Date().toLocaleString());
-    if (p_timerObj.Hot != null) {
-        console.log("Time:" + new Date().toLocaleString() + "已有运行中的定时器-Hot");
-        p_alert_success('运行中...');
-        return;
-    }
-    p_timerObj.Hot = setInterval(async () => {//Hot 17:30-17:40
-        var nowDate = f_getnowHourPY();
-        if ((nowDate >= 1730 && nowDate < 1740) && p_timerObj.Hot != null) {
-            if (para_globalBool == true) {
-                para_globalBool = false;
-            }
-            if (emIns.firstPlayer.fighterObject.delayhp == 0) {
-                await f_Sleep(400); net.MapModel.ins().send25(1);//clickCanvasAt(1130, 400);
-            }
-            if (gd.map.curMapId != 5618) {
-                await f_Sleep(200); net.PlayModel.ins().send3(5618);//5618 5618  
-                await f_Sleep(400); gd.map.gotoStagePoint(78, 23, gd.map.curMapId, false); //(78,23)  (78,87) (17,88) (16,25)
-            } else {
-                try {
-                    for (const item of para_boss_hot) {
-                        if (!gd.map.tombInfo.some(p => p.mid === item.mid)) {
-                            var para_xy = emIns.firstPlayer.fighterObject;
-                            if (Math.abs(item.x - para_xy.x) > 20 || Math.abs(item.y - para_xy.y) > 20) {
-                                gd.map.gotoStagePoint(item.x, item.y, gd.map.curMapId, false);
-                                break;
+    var para_boss_hot = [
+        { mid: 9900101, x: 17, y: 87 },
+        { mid: 9900102, x: 17, y: 23 },
+        { mid: 9900103, x: 77, y: 23 },
+        { mid: 9900104, x: 77, y: 86 }
+    ];
+    function beginTimer_f_Hot() {
+        console.log("benginTime-Hot:" + new Date().toLocaleString());
+        if (p_timerObj.Hot != null) {
+            console.log("Time:" + new Date().toLocaleString() + "已有运行中的定时器-Hot");
+            p_alert_success('运行中...');
+            return;
+        }
+        p_timerObj.Hot = setInterval(async () => {//Hot 17:30-17:40
+            var nowDate = f_getnowHourPY();
+            if ((nowDate >= 1730 && nowDate < 1740) && p_timerObj.Hot != null) {
+                if (para_globalBool == true) {
+                    para_globalBool = false;
+                }
+                if (emIns.firstPlayer.fighterObject.delayhp == 0) {
+                    await f_Sleep(400); net.MapModel.ins().send25(1);//clickCanvasAt(1130, 400);
+                }
+                if (gd.map.curMapId != 5618) {
+                    await f_Sleep(200); net.PlayModel.ins().send3(5618);//5618 5618  
+                    await f_Sleep(400); gd.map.gotoStagePoint(78, 23, gd.map.curMapId, false); //(78,23)  (78,87) (17,88) (16,25)
+                } else {
+                    try {
+                        for (const item of para_boss_hot) {
+                            if (!gd.map.tombInfo.some(p => p.mid === item.mid)) {
+                                var para_xy = emIns.firstPlayer.fighterObject;
+                                if (Math.abs(item.x - para_xy.x) > 20 || Math.abs(item.y - para_xy.y) > 20) {
+                                    gd.map.gotoStagePoint(item.x, item.y, gd.map.curMapId, false);
+                                    break;
+                                }
                             }
                         }
+                    } catch (error) {
+                        console.error(error);
                     }
-                } catch (error) {
-                    console.error(error);
+                }
+                if (gd.arpgInst.autoFightType == 3) {
+                    await f_Sleep(100); gd.arpgInst.setAutoFight(1);
                 }
             }
-            if (gd.arpgInst.autoFightType == 3) {
-                await f_Sleep(100); gd.arpgInst.setAutoFight(1);
+            if (nowDate > 1740 || (nowDate > 1732 && gd.map.curMapId == 5618 && gd.map.tombInfo.length == 4)) {
+                stopTimer_f_Com("Hot");
             }
-        }
-        if (nowDate > 1740 || (nowDate > 1732 && gd.map.curMapId == 5618 && gd.map.tombInfo.length == 4)) {
-            stopTimer_f_Com("Hot");
-        }
-    }, 6000);
-    p_alert_success('开始（Hot）');
-}
-
-
-//aoto ronglian
-/* eval(function(d,g,a,c,b,f){b=function(e){return e.toString(g)};if(!"".replace(/^/,String)){for(;a--;)f[b(a)]=c[a]||b(a);c=[function(e){return f[e]}];b=function(){return"\\w+"};a=1}for(;a--;)c[a]&&(d=d.replace(new RegExp("\\b"+b(a)+"\\b","g"),c[a]));return d}("f(g()=>{3 t=6.h(7,4 i(j,0));8 4 9(1=>a(1,b));3 2=[];k(3 c l t.d.e){2.m(t.d.e[c])}n(2.o>0){p.q.r().s(2)}8 4 9(1=>a(1,b));6.u(7)},5*v*w);",33,33," resolve ids var new  uim 560 await Promise setTimeout 2000 key page lids setInterval async show UIData null for in push if length net BourseModel ins send21  hide 60 1e3".split(" "),
-0,{})); */
-
-setInterval(async () => {
-    var t = uim.show(560, new UIData(null, 0));
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    var ids = [];
-    for (var key in t.page.lids) {
-        ids.push(t.page.lids[key]);
+        }, 6000);
+        p_alert_success('开始（Hot）');
     }
-    if (ids.length > 0) {
-        net.BourseModel.ins().send21(ids);
-    }
-    await new Promise(resolve => setTimeout(resolve, 2000)); uim.hide(560);
-}, 5 * 60 * 1e3);
+
+
+    //aoto ronglian
+    /* eval(function(d,g,a,c,b,f){b=function(e){return e.toString(g)};if(!"".replace(/^/,String)){for(;a--;)f[b(a)]=c[a]||b(a);c=[function(e){return f[e]}];b=function(){return"\\w+"};a=1}for(;a--;)c[a]&&(d=d.replace(new RegExp("\\b"+b(a)+"\\b","g"),c[a]));return d}("f(g()=>{3 t=6.h(7,4 i(j,0));8 4 9(1=>a(1,b));3 2=[];k(3 c l t.d.e){2.m(t.d.e[c])}n(2.o>0){p.q.r().s(2)}8 4 9(1=>a(1,b));6.u(7)},5*v*w);",33,33," resolve ids var new  uim 560 await Promise setTimeout 2000 key page lids setInterval async show UIData null for in push if length net BourseModel ins send21  hide 60 1e3".split(" "),
+    0,{})); */
+
+    setInterval(async () => {
+        var t = uim.show(560, new UIData(null, 0));
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        var ids = [];
+        for (var key in t.page.lids) {
+            ids.push(t.page.lids[key]);
+        }
+        if (ids.length > 0) {
+            net.BourseModel.ins().send21(ids);
+        }
+        await new Promise(resolve => setTimeout(resolve, 2000)); uim.hide(560);
+    }, 5 * 60 * 1e3);
 

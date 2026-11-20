@@ -45,7 +45,7 @@
         Main: null, Wzzb: null, Blood: null, BloodChild: null, Yiji: null, Chechi: null
         , Ice3: null, Sifang: null, Qunxiong: null, Cjzc: null, Shenmo: null, Yanhuo: null
         , Jilin: null, Xian: null, Hot: null, Ronglian: null, Dianfeng: null, Shentai: null
-        , MochaoID: null, Shenhuo: null, Syzf: null, Common: null
+        , MochaoID: null, Shenhuo: null, Syzf: null, Huashan: null, Common: null
     };
 
     //begin main------------------------------------------------------------------------------
@@ -937,7 +937,7 @@
             }
         };
         try {
-            net.NewtianfuModel.ins().send5(1);
+            net.NewtianfuModel.ins().send5(1);  //reset
             await f_Sleep(delayMs);
             switch (parseInt(type)) {
                 case 1: {
