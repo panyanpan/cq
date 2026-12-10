@@ -49,18 +49,28 @@ t.prototype.onChangeHandler = function (e) {
         }
         p_timerObj.Huashan = setInterval(async () => {//Huashan 20:30-21:00
             var nowDate = f_getnowHourPY();
-            if ((nowDate >= 2030 && nowDate < 2100) && p_timerObj.Huashan != null) {
+            if ((nowDate >= 2031 && nowDate < 2100) && p_timerObj.Huashan != null) {
                 if (para_globalBool == true) {
                     para_globalBool = false;
                 }
-                if (gd.tvt.getTeamPos() == 1 && gd.tvt.matchStatus != 1 && gd.map.curMapId != 5618) {//???? curMapId
+                if (gd.tvt.leftTimes > 0 && gd.tvt.getTeamPos() == 1 && gd.tvt.matchStatus != 1 && gd.map.curMapId != 5618) {//???? curMapId
+                    var r = Object.keys(gd.tvt.teamMatchArr).length;
+                    if (3 > r)
+                        return void ncm.err("队伍人数不足");
+                    var a = 0;
+                    for (var n in gd.tvt.teamMatchArr) {
+                        var o = gd.tvt.teamMatchArr[n];
+                        !o.memberId.equals(gd.player.uid) && o.prepare && (a += 1)
+                    }
+                    if (a >= 2)
+                        net.ThreevsthreeModel.ins().send13();
                     // await f_Sleep(200); net.ThreevsthreeModel.ins().send13();
                 }
                 if (gd.map.curMapId == 5618 && gd.arpgInst.autoFightType == 3) {//???? curMapId
                     await f_Sleep(100); gd.arpgInst.setAutoFight(1);
                 }
             }
-            if (nowDate > 2100) {
+            if (nowDate > 2101) {
                 stopTimer_f_Com("Huashan");
             }
         }, 2000);

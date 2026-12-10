@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         cq.help.main.pany
 // @namespace    http://tampermonkey.net/
-// @version      1.16
+// @version      1.17
 // @description  try to take over the world!
 // @author       pany
 // @match        *://rk.hlxy.db9x.com/*
@@ -133,6 +133,11 @@
                 }
                 if (GLOBAL_ENABLE && nowHourPY >= 1230 && nowHourPY < 1235 && p_timerObj.Jilin == null) {
                     beginTimer_f_Jilin();
+                }
+                const p_huashan = [10, 14, 18, 22, 26];   //[8, 10, 12, 14, 16, 18, 20, 22, 24, 26]
+                if (GLOBAL_ENABLE && p_huashan.includes(new Date().getDate()) && (nowHourPY >= 2025 && nowHourPY < 2050)) {
+                    if (Object.keys(gd.tianf.tianFInfo[1])[1] != "21") { await f_Tianfu(3); }   //2,11,21
+                    beginTimer_f_Huashan();
                 }
                 if (GLOBAL_ENABLE_Kuafu && nowHourPY >= 1655 && nowHourPY < 1700 && p_timerObj.Xian == null) {
                     beginTimer_f_Xian();
@@ -866,6 +871,44 @@
         p_alert_success('开始（焰火）');
     }
 
+    function beginTimer_f_Huashan() {
+        console.log("benginTime-Huashan:" + new Date().toLocaleString());
+        if (p_timerObj.Huashan != null) {
+            console.log("Time:" + new Date().toLocaleString() + "已有运行中的定时器-Huashan");
+            p_alert_success('运行中...');
+            return;
+        }
+        p_timerObj.Huashan = setInterval(async () => {//Huashan 20:30-21:00
+            var nowDate = f_getnowHourPY();
+            if ((nowDate >= 2031 && nowDate < 2100) && p_timerObj.Huashan != null) {
+                if (para_globalBool == true) {
+                    para_globalBool = false;
+                }
+                // if (gd.tvt.leftTimes > 0 && gd.tvt.getTeamPos() == 1 && gd.tvt.matchStatus != 1 && gd.map.curMapId != 40005) {
+                if (gd.tvt.leftTimes > 0 && gd.tvt.getTeamPos() == 1 && gd.map.curMapId != 40005) {
+                    var r = Object.keys(gd.tvt.teamMatchArr).length;
+                    if (3 > r)
+                        return void ncm.err("队伍人数不足");
+                    var a = 0;
+                    for (var n in gd.tvt.teamMatchArr) {
+                        var o = gd.tvt.teamMatchArr[n];
+                        !o.memberId.equals(gd.player.uid) && o.prepare && (a += 1)
+                    }
+                    if (a >= 2)
+                        net.ThreevsthreeModel.ins().send13();
+                    // await f_Sleep(200); net.ThreevsthreeModel.ins().send13();
+                }
+                if (gd.map.curMapId == 40005 && gd.arpgInst.autoFightType == 3) {
+                    await f_Sleep(100); gd.arpgInst.setAutoFight(1);
+                }
+            }
+            if (nowDate > 2101) {
+                stopTimer_f_Com("Huashan");
+            }
+        }, 2000);
+        p_alert_success('开始（Huashan）');
+    }
+
     function findMochao(start, end) {//auto-MoChao(Shentai)
         if (gd.mochao.moChaoInfo != null) {
             // for (let i = start; i <= end; i++) {
@@ -1095,8 +1138,10 @@
         { name: "白骨2", mapId: 600, deliverId: 600136 },
         { name: "圣地5", mapId: 7128, deliverId: 600176 },
         { name: "圣地6", mapId: 7129, deliverId: 600177 },
+        { name: "圣地7", mapId: 7130, deliverId: 600178 },
         { name: "圣地5el", mapId: 7155, deliverId: 600276 },
-        { name: "圣地6el", mapId: 7156, deliverId: 600277 }
+        { name: "圣地6el", mapId: 7156, deliverId: 600277 },
+        { name: "圣地7el", mapId: 7157, deliverId: 600278 }
         // { name: "灵魂1", mapId: 1621, deliverId: 1497 },
         // { name: "灵魂2", mapId: 1622, deliverId: 1498 },
         // { name: "灵魂3", mapId: 1623, deliverId: 1499 }
