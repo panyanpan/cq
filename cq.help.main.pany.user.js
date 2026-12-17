@@ -148,6 +148,12 @@
                 if (GLOBAL_ENABLE_Kuafu && nowHourPY >= 2155 && nowHourPY < 2200 && p_timerObj.Chechi == null) {
                     beginTimer_f_Chechi();
                 }
+                if (GLOBAL_ENABLE_Kuafu && nowHourPY >= 1102 && nowHourPY < 1110 && p_timerObj.Hot == null) {
+                    if (f_isWeekN(5)) { beginTimer_f_Hot(); }
+                }
+                if (GLOBAL_ENABLE_Kuafu && nowHourPY >= 1055 && nowHourPY < 1100 && p_timerObj.Chechi == null) {
+                    if (f_isWeekN(5)) { beginTimer_f_Chechi(); }
+                }
 
                 const config = GM_getValue("p_MapSelectConfig");
                 if (config != null && config.length > 0) {
@@ -600,7 +606,7 @@
         }
         p_timerObj.Hot = setInterval(async () => {//Hot 17:30-17:40
             var nowDate = f_getnowHourPY();
-            if ((nowDate >= 1730 && nowDate < 1740) && p_timerObj.Hot != null) {
+            if (((nowDate >= 1730 && nowDate < 1740) || (isWeekend(5) && nowDate >= 1100 && nowDate < 1120)) && p_timerObj.Hot != null) {
                 if (para_globalBool == true) {
                     para_globalBool = false;
                 }
@@ -644,6 +650,9 @@
             if (nowDate > 1740 || (nowDate > 1732 && gd.map.curMapId == 5618 && gd.map.tombInfo.length == 4)) {
                 stopTimer_f_Com("Hot");
             }
+            if ((nowDate > 1120 && nowDate < 1800) || (nowDate > 1105 && nowDate < 1800 && gd.map.curMapId == 5618 && gd.map.tombInfo.length == 4)) {
+                stopTimer_f_Com("Hot");     //weekday5
+            }
         }, 6000);
         p_alert_success('开始（Hot）');
     }
@@ -662,7 +671,7 @@
         }
         p_timerObj.Chechi = setInterval(async () => {//Chechi 22:00-22:15
             var nowDate = f_getnowHourPY();
-            if ((nowDate >= 2159 && nowDate < 2215) && p_timerObj.Chechi != null) {
+            if (((nowDate >= 2159 && nowDate < 2215) || ((isWeekend(5) && nowDate >= 1100 && nowDate < 1120))) && p_timerObj.Chechi != null) {
                 if (para_globalBool == true) {
                     para_globalBool = false;
                 }
@@ -704,6 +713,9 @@
             }
             if (nowDate > 2215 || (nowDate > 2202 && gd.map.curMapId == 200069 && gd.map.tombInfo.length == 3)) {
                 stopTimer_f_Com("Chechi");
+            }
+            if ((nowDate > 1120 && nowDate < 1800) || (nowDate > 1102 && nowDate < 1800 && gd.map.curMapId == 200069 && gd.map.tombInfo.length == 3)) {
+                stopTimer_f_Com("Chechi");      //weekday5
             }
         }, 12 * 1e3);
         p_alert_success('开始（车迟）');
